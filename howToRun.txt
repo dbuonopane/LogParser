@@ -1,0 +1,17 @@
+1.) pip install -r requirements.txt
+2.) Open logParser.py and ensure the LOG_SOURCES dictionary reflects your network paths. 
+
+LOG_SOURCES = {
+    "Skeleton_Logs": r"\\Pbody\C$\Teradyne\Atlas\TempLog",
+    "Wheatley_Logs": r"\\wheatley\C$\Teradyne\Atlas\TempLog"
+}
+
+3.) from terminal one, run log parser
+	python logParser.y
+4.) from terminal two, run dashboard
+	streamlit run live_dashboard.py
+
+	NOTE: 
+
+Permissions: Ensure the user running the scripts has read access to the network paths.
+Database: If you change the database schema, delete log_statistics.db to allow the parser to recreate it with the new structure.
