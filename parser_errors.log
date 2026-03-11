@@ -1,0 +1,3 @@
+ERROR:root:Teams Alert Failed: HTTPSConnectionPool(host='defaulteae846e4996d4b4783b95f5937d358.fe.environment.api.powerplatform.com', port=443): Read timed out. (read timeout=5)
+ERROR:root:Teams Alert Failed: HTTPSConnectionPool(host='defaulteae846e4996d4b4783b95f5937d358.fe.environment.api.powerplatform.com', port=443): Read timed out. (read timeout=5)
+ERROR:root:Teams Alert Failed: HTTPSConnectionPool(host='defaulteae846e4996d4b4783b95f5937d358.fe.environment.api.powerplatform.com', port=443): Read timed out. (read timeout=5)

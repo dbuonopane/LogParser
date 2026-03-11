@@ -6,10 +6,12 @@ import hashlib
 import logging
 import requests
 from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
+from collections import Counter, defaultdict
 
 # --- CONFIGURATION ---
 CONFIG = {
-    "WEBHOOK_URL": "https://defaulteae846e4996d4b4783b95f5937d358.fe.environment.api.powerplatform.com",
+    "WEBHOOK_URL": "https://defaulteae846e4996d4b4783b95f5937d358.fe.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/5848fe70b71b45d1a1bbfda7678749c4/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=odFSe7rgCk7_WwBtE8Kn-CBd8O3NgztNmyCoptMSVYA",
     "LOG_SOURCES": {
         "Skeleton_Logs": r"\\Pbody\C$\Teradyne\Atlas\TempLog",
         "Wheatley_Logs": r"\\wheatley\C$\Teradyne\Atlas\TempLog"
@@ -19,6 +21,7 @@ CONFIG = {
 }
 
 logging.basicConfig(filename='parser_errors.log', level=logging.ERROR)
+
 
 
 class DatabaseManager:
@@ -161,6 +164,17 @@ class LogParser:
                 print(f" [+] Recorded {log_type} from {service}")
                 if log_type == "UI Error Pop-Up":
                     self.alerts.send_ui_alert(source_name, service, clean_msg)
+
+        # 5. Device Detection
+        device_match = re.search(r'Product:\s*(\S+)', entry_text, re.I)
+
+        if device_match:
+            device_str = device_match.group(1).strip()
+            self.db.execute("INSERT OR REPLACE INTO metadata (key, value) VALUES (?, ?)",
+                            (f"product_{source_name}", device_str))
+            print(f" [!] Product Found for {source_name}: {device_str}")
+        else:
+            print(f" [?] Debug: Pattern not found in entry_text.")
 
     def run(self):
         print("--- Parser Running (Version Detection Enabled) ---")
