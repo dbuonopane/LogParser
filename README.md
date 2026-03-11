@@ -1,12 +1,12 @@
 # 📊 Atlas Live Log Statistics Monitor
 
-A real-time log monitoring solution designed to tail, parse, and visualize Teradyne Atlas log files (`.tLog`) from multiple network sources.
+A real-time log monitoring solution designed to tail, parse, and visualize Atlas log files (`.tLog`) from multiple network sources.
 
 ## 🚀 Overview
 
 This system consists of two main components:
 1.  **Backend Parser (`logParser.py`):** Continuously monitors folders on network shares (Skeleton and Wheatley logs). It extracts "Error" and "Warning" types, generates a unique MD5 hash for de-duplication, and stores them in a local SQLite database.
-2.  **Live Dashboard (`live_dashboard.py`):** A web-based interface built with Streamlit to visualize trends, filter by date/type, and inspect full error messages.
+2.  **Live Dashboard (`liveDashboard.py`):** A web-based interface built with Streamlit to visualize trends, filter by date/type, and inspect full error messages.
 
 ## 🛠️ Features
 
@@ -20,7 +20,7 @@ This system consists of two main components:
 
 ```text
 ├── logParser.py          # Background service (The "Worker")
-├── live_dashboard.py     # Streamlit web app (The "UI")
+├── liveDashboard.py     # Streamlit web app (The "UI")
 ├── log_statistics.db     # SQLite database (Generated automatically)
 ├── requirements.txt      # Python dependencies
 └── README.md             # Project documentation
